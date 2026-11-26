@@ -1,5 +1,11 @@
 # Миграция MSPShield на новую VM
 
+Подготовка переноса всех сервисов без логов/истории monitoring: [минимальный комплект и проверки](MINIMAL_MIGRATION.md).
+Пошагово: [создание и проверка зашифрованного комплекта, перенос и откат](BACKUP_RUNBOOK_RU.md).
+Результаты: [бэкап и пробное восстановление 26.11.2026](BACKUP_DRILL_2026-11-26.md).
+Фактическое обследование Cloud.ru: [26.11.2026, сервисы и размеры](VM_INVENTORY_2026-11-26.md).
+Read-only сбор фактов на VM: `sudo python3 inventory_vm.py` (JSON хранить вне Git).
+
 Перед запуском: [`../docs/deployment/SERVICE_MAP.md`](../docs/deployment/SERVICE_MAP.md). Скрипт ниже покрывает основной Compose и MAX; Matrix/MAS/PostgreSQL и другие отдельные сервисы требуют собственных consistent backup/restore. Общий архив `/opt` это не заменяет.
 
 ## Принципы
